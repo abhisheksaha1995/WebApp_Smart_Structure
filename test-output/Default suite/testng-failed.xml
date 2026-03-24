@@ -3,11 +3,14 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="smartstructure.com.test.BannerURL">
+      <class name="smartstructure.com.test.BannerCreateTest">
         <methods>
-          <include name="createBannerValidData"/>
+          <include name="teardown"/>
+          <include name="loginOnce"/>
+          <include name="tc02_CreateBanner_ValidData"/>
+          <include name="navigateToBannerCreate"/>
         </methods>
-      </class> <!-- smartstructure.com.test.BannerURL -->
+      </class> <!-- smartstructure.com.test.BannerCreateTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->
