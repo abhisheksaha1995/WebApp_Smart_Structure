@@ -50,7 +50,7 @@
               <ul>
                 <li>
                   <a href="#" panel-name="test-xml-Default_suite" class="navigator-link ">
-                    <span>C:\Users\ABHISHEK\AppData\Local\Temp\testng-eclipse--1268391561\testng-customsuite.xml</span>
+                    <span>C:\Users\ABHISHEK\AppData\Local\Temp\testng-eclipse-1773416798\testng-customsuite.xml</span>
                   </a> <!-- navigator-link  -->
                 </li>
                 <li>
@@ -103,7 +103,7 @@
                     <div class="method-list-content failed suite-Default_suite">
                       <span>
                         <img src="failed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Default_suite" title="smartstructure.com.test.BannerURL" class="method navigator-link" hash-for-method="createBannerValidData">createBannerValidData</a> <!-- method navigator-link -->
+                        <a href="#" panel-name="suite-Default_suite" title="smartstructure.com.test.BannerCreateTest" class="method navigator-link" hash-for-method="tc02_CreateBanner_ValidData">tc02_CreateBanner_ValidData</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                     </div> <!-- method-list-content failed suite-Default_suite -->
@@ -121,16 +121,27 @@
           <div class="suite-Default_suite-class-failed">
             <div class="main-panel-header rounded-window-top">
               <img src="failed.png"/>
-              <span class="class-name">smartstructure.com.test.BannerURL</span>
+              <span class="class-name">smartstructure.com.test.BannerCreateTest</span>
             </div> <!-- main-panel-header rounded-window-top -->
             <div class="main-panel-content rounded-window-bottom">
               <div class="method">
                 <div class="method-content">
-                  <a name="createBannerValidData">
-                  </a> <!-- createBannerValidData -->
-                  <span class="method-name">createBannerValidData</span>
-                  <div class="stack-trace">java.lang.NullPointerException: Cannot invoke &quot;org.openqa.selenium.WebDriver.get(String)&quot; because &quot;this.driver&quot; is null
-	at smartstructure.com.test.BannerURL.createBannerValidData(BannerURL.java:44)
+                  <a name="tc02_CreateBanner_ValidData">
+                  </a> <!-- tc02_CreateBanner_ValidData -->
+                  <span class="method-name">tc02_CreateBanner_ValidData</span>
+                  <div class="stack-trace">org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element found by By.xpath: //input[@name=&apos;title&apos; or @placeholder[contains(.,&apos;Title&apos;) or contains(.,&apos;title&apos;)]], but... org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;xpath&quot;,&quot;selector&quot;:&quot;//input[@name=&apos;title&apos; or @placeholder[contains(.,&apos;Title&apos;) or contains(.,&apos;title&apos;)]]&quot;}.
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: &apos;4.41.0&apos;, revision: &apos;9fc754f&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.12&apos;
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 146.0.7680.80, chrome: {chromedriverVersion: 146.0.7680.165 (4b989da09e1..., userDataDir: C:\Users\ABHISHEK\AppData\L...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:53074}, goog:processID: 67472, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:53074/devtoo..., se:cdpVersion: 146.0.7680.80, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 809403da477d89dc7d53d74ad176097a
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:233)
+	at smartstructure.com.test.BannerCreateTest.waitFor(BannerCreateTest.java:85)
+	at smartstructure.com.test.BannerCreateTest.clearAndType(BannerCreateTest.java:89)
+	at smartstructure.com.test.BannerCreateTest.fillBannerForm(BannerCreateTest.java:95)
+	at smartstructure.com.test.BannerCreateTest.tc02_CreateBanner_ValidData(BannerCreateTest.java:148)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
@@ -161,6 +172,8 @@
 	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
 
 </div> <!-- stack-trace -->
+                  <em>
+(Create banner with all valid fields)                  </em>
                 </div> <!-- method-content -->
               </div> <!-- method -->
             </div> <!-- main-panel-content rounded-window-bottom -->
@@ -168,7 +181,7 @@
         </div> <!-- panel Default_suite -->
         <div panel-name="test-xml-Default_suite" class="panel">
           <div class="main-panel-header rounded-window-top">
-            <span class="header-content">C:\Users\ABHISHEK\AppData\Local\Temp\testng-eclipse--1268391561\testng-customsuite.xml</span>
+            <span class="header-content">C:\Users\ABHISHEK\AppData\Local\Temp\testng-eclipse-1773416798\testng-customsuite.xml</span>
           </div> <!-- main-panel-header rounded-window-top -->
           <div class="main-panel-content rounded-window-bottom">
             <pre>
@@ -177,11 +190,11 @@
 &lt;suite name=&quot;Default suite&quot; guice-stage=&quot;DEVELOPMENT&quot;&gt;
   &lt;test thread-count=&quot;5&quot; name=&quot;Default test&quot; verbose=&quot;2&quot;&gt;
     &lt;classes&gt;
-      &lt;class name=&quot;smartstructure.com.test.BannerURL&quot;&gt;
+      &lt;class name=&quot;smartstructure.com.test.BannerCreateTest&quot;&gt;
         &lt;methods&gt;
-          &lt;include name=&quot;createBannerValidData&quot;/&gt;
+          &lt;include name=&quot;tc02_CreateBanner_ValidData&quot;/&gt;
         &lt;/methods&gt;
-      &lt;/class&gt; &lt;!-- smartstructure.com.test.BannerURL --&gt;
+      &lt;/class&gt; &lt;!-- smartstructure.com.test.BannerCreateTest --&gt;
     &lt;/classes&gt;
   &lt;/test&gt; &lt;!-- Default test --&gt;
 &lt;/suite&gt; &lt;!-- Default suite --&gt;
@@ -223,14 +236,14 @@ data.addColumn('string', 'Class');
 data.addColumn('number', 'Time (ms)');
 data.addRows(1);
 data.setCell(0, 0, 0)
-data.setCell(0, 1, 'createBannerValidData')
-data.setCell(0, 2, 'smartstructure.com.test.BannerURL')
-data.setCell(0, 3, 10);
+data.setCell(0, 1, 'tc02_CreateBanner_ValidData')
+data.setCell(0, 2, 'smartstructure.com.test.BannerCreateTest')
+data.setCell(0, 3, 15216);
 window.suiteTableData['Default_suite']= { tableData: data, tableDiv: 'times-div-Default_suite'}
 return data;
 }
               </script>
-              <span class="suite-total-time">Total running time: 10 ms</span>
+              <span class="suite-total-time">Total running time: 15 seconds</span>
               <div id="times-div-Default_suite">
               </div> <!-- times-div-Default_suite -->
             </div> <!-- times-div -->
@@ -245,13 +258,39 @@ return data;
         </div> <!-- panel -->
         <div panel-name="ignored-methods-Default_suite" class="panel">
           <div class="main-panel-header rounded-window-top">
-            <span class="header-content">1 ignored method</span>
+            <span class="header-content">14 ignored methods</span>
           </div> <!-- main-panel-header rounded-window-top -->
           <div class="main-panel-content rounded-window-bottom">
             <div class="ignored-class-div">
-              <span class="ignored-class-name">smartstructure.com.test.BannerURL</span>
+              <span class="ignored-class-name">smartstructure.com.test.BannerCreateTest</span>
               <div class="ignored-methods-div">
-                <span class="ignored-method-name">login</span>
+                <span class="ignored-method-name">tc04_NoImage</span>
+                <br/>
+                <span class="ignored-method-name">tc08_LongTitle</span>
+                <br/>
+                <span class="ignored-method-name">tc10_StatusToggle</span>
+                <br/>
+                <span class="ignored-method-name">tc15_UnauthorizedAccess</span>
+                <br/>
+                <span class="ignored-method-name">tc13_XSSInTitle</span>
+                <br/>
+                <span class="ignored-method-name">tc14_PageHeading</span>
+                <br/>
+                <span class="ignored-method-name">tc12_ImagePreview</span>
+                <br/>
+                <span class="ignored-method-name">tc06_InvalidURL</span>
+                <br/>
+                <span class="ignored-method-name">tc09_InvalidFileType</span>
+                <br/>
+                <span class="ignored-method-name">tc11_CancelButton</span>
+                <br/>
+                <span class="ignored-method-name">tc07_SpecialCharactersInTitle</span>
+                <br/>
+                <span class="ignored-method-name">tc03_EmptyTitle</span>
+                <br/>
+                <span class="ignored-method-name">tc01_PageLoad</span>
+                <br/>
+                <span class="ignored-method-name">tc05_AllFieldsEmpty</span>
                 <br/>
               </div> <!-- ignored-methods-div -->
             </div> <!-- ignored-class-div -->
@@ -263,13 +302,25 @@ return data;
           </div> <!-- main-panel-header rounded-window-top -->
           <div class="main-panel-content rounded-window-bottom">
             <div class="chronological-class">
-              <div class="chronological-class-name">smartstructure.com.test.BannerURL</div> <!-- chronological-class-name -->
+              <div class="chronological-class-name">smartstructure.com.test.BannerCreateTest</div> <!-- chronological-class-name -->
+              <div class="configuration-class before">
+                <span class="method-name">loginOnce</span>
+                <span class="method-start">0 ms</span>
+              </div> <!-- configuration-class before -->
+              <div class="configuration-method before">
+                <span class="method-name">navigateToBannerCreate</span>
+                <span class="method-start">8036 ms</span>
+              </div> <!-- configuration-method before -->
               <div class="test-method">
                 <img src="failed.png">
                 </img>
-                <span class="method-name">createBannerValidData</span>
-                <span class="method-start">0 ms</span>
+                <span class="method-name">tc02_CreateBanner_ValidData</span>
+                <span class="method-start">8507 ms</span>
               </div> <!-- test-method -->
+              <div class="configuration-class after">
+                <span class="method-name">teardown</span>
+                <span class="method-start">23732 ms</span>
+              </div> <!-- configuration-class after -->
           </div> <!-- main-panel-content rounded-window-bottom -->
         </div> <!-- panel -->
       </div> <!-- main-panel-root -->
