@@ -1,0 +1,6 @@
+.classpath
+test-output/
+.project
+target/
+.idea/
+settings/
