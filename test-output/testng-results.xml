@@ -1,84 +1,85 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="14" total="15" passed="0" failed="1" skipped="0">
+<testng-results ignored="0" total="8" passed="8" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-03-24T13:21:09 IST" name="Default suite" finished-at="2026-03-24T13:21:33 IST" duration-ms="24001">
+  <suite started-at="2026-04-17T14:44:41 IST" name="Default suite" finished-at="2026-04-17T14:45:49 IST" duration-ms="68061">
     <groups>
     </groups>
-    <test started-at="2026-03-24T13:21:09 IST" name="Default test" finished-at="2026-03-24T13:21:33 IST" duration-ms="24001">
-      <class name="smartstructure.com.test.BannerCreateTest">
-        <test-method is-config="true" signature="loginOnce()[pri:0, instance:smartstructure.com.test.BannerCreateTest@10683d9d]" started-at="2026-03-24T13:21:09 IST" name="loginOnce" finished-at="2026-03-24T13:21:18 IST" duration-ms="8023" status="PASS">
+    <test started-at="2026-04-17T14:44:41 IST" name="Default test" finished-at="2026-04-17T14:45:49 IST" duration-ms="68061">
+      <class name="smartstructure.com.test.BrandcategoryTest">
+        <test-method is-config="true" signature="setup()[pri:0, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:44:41 IST" name="setup" finished-at="2026-04-17T14:44:49 IST" duration-ms="8388" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- loginOnce -->
-        <test-method is-config="true" signature="navigateToBannerCreate()[pri:0, instance:smartstructure.com.test.BannerCreateTest@10683d9d]" started-at="2026-03-24T13:21:18 IST" name="navigateToBannerCreate" finished-at="2026-03-24T13:21:18 IST" duration-ms="471" status="PASS">
+        </test-method> <!-- setup -->
+        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:44:49 IST" name="navigateToListPage" finished-at="2026-04-17T14:44:50 IST" duration-ms="571" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- navigateToBannerCreate -->
-        <test-method signature="tc02_CreateBanner_ValidData()[pri:2, instance:smartstructure.com.test.BannerCreateTest@10683d9d]" started-at="2026-03-24T13:21:18 IST" name="tc02_CreateBanner_ValidData" description="Create banner with all valid fields" finished-at="2026-03-24T13:21:33 IST" duration-ms="15216" status="FAIL">
-          <exception class="org.openqa.selenium.TimeoutException">
-            <message>
-              <![CDATA[Expected condition failed: waiting for visibility of element found by By.xpath: //input[@name='title' or @placeholder[contains(.,'Title') or contains(.,'title')]], but... org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//input[@name='title' or @placeholder[contains(.,'Title') or contains(.,'title')]]"}.
-(tried for 15 seconds with 500 milliseconds interval)
-Build info: version: '4.41.0', revision: '9fc754f'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '17.0.12'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 146.0.7680.80, chrome: {chromedriverVersion: 146.0.7680.165 (4b989da09e1..., userDataDir: C:\Users\ABHISHEK\AppData\L...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:53074}, goog:processID: 67472, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:53074/devtoo..., se:cdpVersion: 146.0.7680.80, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 809403da477d89dc7d53d74ad176097a]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element found by By.xpath: //input[@name='title' or @placeholder[contains(.,'Title') or contains(.,'title')]], but... org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//input[@name='title' or @placeholder[contains(.,'Title') or contains(.,'title')]]"}.
-(tried for 15 seconds with 500 milliseconds interval)
-Build info: version: '4.41.0', revision: '9fc754f'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '17.0.12'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 146.0.7680.80, chrome: {chromedriverVersion: 146.0.7680.165 (4b989da09e1..., userDataDir: C:\Users\ABHISHEK\AppData\L...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:53074}, goog:processID: 67472, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:53074/devtoo..., se:cdpVersion: 146.0.7680.80, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 809403da477d89dc7d53d74ad176097a
-at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
-at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:233)
-at smartstructure.com.test.BannerCreateTest.waitFor(BannerCreateTest.java:85)
-at smartstructure.com.test.BannerCreateTest.clearAndType(BannerCreateTest.java:89)
-at smartstructure.com.test.BannerCreateTest.fillBannerForm(BannerCreateTest.java:95)
-at smartstructure.com.test.BannerCreateTest.tc02_CreateBanner_ValidData(BannerCreateTest.java:148)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-at java.base/java.lang.reflect.Method.invoke(Method.java:568)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
-at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
-at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
-at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-at org.testng.TestRunner.privateRun(TestRunner.java:741)
-at org.testng.TestRunner.run(TestRunner.java:616)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
-at org.testng.SuiteRunner.run(SuiteRunner.java:312)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
-at org.testng.TestNG.runSuites(TestNG.java:1112)
-at org.testng.TestNG.run(TestNG.java:1079)
-at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
-at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-]]>
-            </full-stacktrace>
-          </exception> <!-- org.openqa.selenium.TimeoutException -->
+        </test-method> <!-- navigateToListPage -->
+        <test-method signature="tc01_BrandCategoryPageLoad()[pri:1, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:44:50 IST" name="tc01_BrandCategoryPageLoad" finished-at="2026-04-17T14:44:50 IST" duration-ms="18" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- tc02_CreateBanner_ValidData -->
-        <test-method is-config="true" signature="teardown()[pri:0, instance:smartstructure.com.test.BannerCreateTest@10683d9d]" started-at="2026-03-24T13:21:33 IST" name="teardown" finished-at="2026-03-24T13:21:33 IST" duration-ms="240" status="PASS">
+        </test-method> <!-- tc01_BrandCategoryPageLoad -->
+        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:44:50 IST" name="navigateToListPage" finished-at="2026-04-17T14:44:50 IST" duration-ms="475" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToListPage -->
+        <test-method signature="tc02_BrandCategorySearch()[pri:2, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:44:50 IST" name="tc02_BrandCategorySearch" finished-at="2026-04-17T14:44:53 IST" duration-ms="2208" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tc02_BrandCategorySearch -->
+        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:44:53 IST" name="navigateToListPage" finished-at="2026-04-17T14:44:53 IST" duration-ms="538" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToListPage -->
+        <test-method signature="tc03_AddBrandCategoryWithValidation()[pri:3, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:44:53 IST" name="tc03_AddBrandCategoryWithValidation" finished-at="2026-04-17T14:44:57 IST" duration-ms="4029" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tc03_AddBrandCategoryWithValidation -->
+        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:44:57 IST" name="navigateToListPage" finished-at="2026-04-17T14:44:58 IST" duration-ms="818" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToListPage -->
+        <test-method signature="tc04_EditBrandCategory()[pri:4, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:44:58 IST" name="tc04_EditBrandCategory" finished-at="2026-04-17T14:45:00 IST" duration-ms="1548" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tc04_EditBrandCategory -->
+        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:45:00 IST" name="navigateToListPage" finished-at="2026-04-17T14:45:01 IST" duration-ms="1100" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToListPage -->
+        <test-method signature="tc05_ViewDetails()[pri:5, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:45:01 IST" name="tc05_ViewDetails" finished-at="2026-04-17T14:45:01 IST" duration-ms="571" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tc05_ViewDetails -->
+        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:45:01 IST" name="navigateToListPage" finished-at="2026-04-17T14:45:02 IST" duration-ms="499" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToListPage -->
+        <test-method signature="tc06_ExportData()[pri:6, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:45:02 IST" name="tc06_ExportData" finished-at="2026-04-17T14:45:04 IST" duration-ms="2040" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tc06_ExportData -->
+        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:45:04 IST" name="navigateToListPage" finished-at="2026-04-17T14:45:04 IST" duration-ms="536" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToListPage -->
+        <test-method signature="tc07_Pagination()[pri:7, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:45:04 IST" name="tc07_Pagination" finished-at="2026-04-17T14:45:25 IST" duration-ms="20607" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tc07_Pagination -->
+        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:45:25 IST" name="navigateToListPage" finished-at="2026-04-17T14:45:26 IST" duration-ms="495" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToListPage -->
+        <test-method signature="tc08_DeleteBrandCategory()[pri:8, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:45:26 IST" name="tc08_DeleteBrandCategory" finished-at="2026-04-17T14:45:49 IST" duration-ms="23203" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tc08_DeleteBrandCategory -->
+        <test-method is-config="true" signature="teardown()[pri:0, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:45:49 IST" name="teardown" finished-at="2026-04-17T14:45:49 IST" duration-ms="291" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- teardown -->
-      </class> <!-- smartstructure.com.test.BannerCreateTest -->
+      </class> <!-- smartstructure.com.test.BrandcategoryTest -->
     </test> <!-- Default test -->
   </suite> <!-- Default suite -->
 </testng-results>

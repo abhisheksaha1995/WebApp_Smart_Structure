@@ -9,51 +9,17 @@
 <table>
 <tr><th>Test</th><th># Passed</th><th># Skipped</th><th># Retried</th><th># Failed</th><th>Time (ms)</th><th>Included Groups</th><th>Excluded Groups</th></tr>
 <tr><th colspan="8">Default suite</th></tr>
-<tr><td><a href="#t0">Default test</a></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num attn">1</td><td class="num">24,001</td><td></td><td></td></tr>
+<tr><td><a href="#t0">Default test</a></td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">68,061</td><td></td><td></td></tr>
 </table>
-<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Default suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Default test &#8212; failed</th></tr><tr class="failedeven"><td rowspan="1">smartstructure.com.test.BannerCreateTest</td><td><a href="#m0">tc02_CreateBanner_ValidData</a></td><td rowspan="1">1774338678502</td><td rowspan="1">15216</td></tr></tbody>
+<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Default suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Default test &#8212; passed</th></tr><tr class="passedeven"><td rowspan="8">smartstructure.com.test.BrandcategoryTest</td><td><a href="#m0">tc01_BrandCategoryPageLoad</a></td><td rowspan="1">1776417290487</td><td rowspan="1">18</td></tr><tr class="passedeven"><td><a href="#m1">tc02_BrandCategorySearch</a></td><td rowspan="1">1776417290992</td><td rowspan="1">2208</td></tr><tr class="passedeven"><td><a href="#m2">tc03_AddBrandCategoryWithValidation</a></td><td rowspan="1">1776417293750</td><td rowspan="1">4029</td></tr><tr class="passedeven"><td><a href="#m3">tc04_EditBrandCategory</a></td><td rowspan="1">1776417298600</td><td rowspan="1">1548</td></tr><tr class="passedeven"><td><a href="#m4">tc05_ViewDetails</a></td><td rowspan="1">1776417301248</td><td rowspan="1">571</td></tr><tr class="passedeven"><td><a href="#m5">tc06_ExportData</a></td><td rowspan="1">1776417302321</td><td rowspan="1">2040</td></tr><tr class="passedeven"><td><a href="#m6">tc07_Pagination</a></td><td rowspan="1">1776417304904</td><td rowspan="1">20607</td></tr><tr class="passedeven"><td><a href="#m7">tc08_DeleteBrandCategory</a></td><td rowspan="1">1776417326012</td><td rowspan="1">23203</td></tr></tbody>
 </table>
-<h2>Default test</h2><h3 id="m0">smartstructure.com.test.BannerCreateTest#tc02_CreateBanner_ValidData</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element found by By.xpath: //input[@name=&apos;title&apos; or @placeholder[contains(.,&apos;Title&apos;) or contains(.,&apos;title&apos;)]], but... org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;xpath&quot;,&quot;selector&quot;:&quot;//input[@name=&apos;title&apos; or @placeholder[contains(.,&apos;Title&apos;) or contains(.,&apos;title&apos;)]]&quot;}.
-(tried for 15 seconds with 500 milliseconds interval)
-Build info: version: &apos;4.41.0&apos;, revision: &apos;9fc754f&apos;
-System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.12&apos;
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 146.0.7680.80, chrome: {chromedriverVersion: 146.0.7680.165 (4b989da09e1..., userDataDir: C:\Users\ABHISHEK\AppData\L...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:53074}, goog:processID: 67472, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:53074/devtoo..., se:cdpVersion: 146.0.7680.80, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 809403da477d89dc7d53d74ad176097a
-	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
-	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:233)
-	at smartstructure.com.test.BannerCreateTest.waitFor(BannerCreateTest.java:85)
-	at smartstructure.com.test.BannerCreateTest.clearAndType(BannerCreateTest.java:89)
-	at smartstructure.com.test.BannerCreateTest.fillBannerForm(BannerCreateTest.java:95)
-	at smartstructure.com.test.BannerCreateTest.tc02_CreateBanner_ValidData(BannerCreateTest.java:148)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
-	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
-	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
-	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
-	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
-	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
-	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-	at org.testng.TestRunner.privateRun(TestRunner.java:741)
-	at org.testng.TestRunner.run(TestRunner.java:616)
-	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
-	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
-	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
-	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
-	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
-	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
-	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
-	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
-	at org.testng.TestNG.runSuites(TestNG.java:1112)
-	at org.testng.TestNG.run(TestNG.java:1079)
-	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
-	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h2>Default test</h2><h3 id="m0">smartstructure.com.test.BrandcategoryTest#tc01_BrandCategoryPageLoad</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m1">smartstructure.com.test.BrandcategoryTest#tc02_BrandCategorySearch</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m2">smartstructure.com.test.BrandcategoryTest#tc03_AddBrandCategoryWithValidation</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m3">smartstructure.com.test.BrandcategoryTest#tc04_EditBrandCategory</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m4">smartstructure.com.test.BrandcategoryTest#tc05_ViewDetails</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m5">smartstructure.com.test.BrandcategoryTest#tc06_ExportData</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m6">smartstructure.com.test.BrandcategoryTest#tc07_Pagination</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m7">smartstructure.com.test.BrandcategoryTest#tc08_DeleteBrandCategory</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
 </body>
 </html>
