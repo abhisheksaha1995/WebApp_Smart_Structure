@@ -1,61 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="5" passed="5" failed="0" skipped="0">
+<testng-results ignored="0" total="6" passed="6" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-04-20T17:29:00 IST" name="Default suite" finished-at="2026-04-20T17:29:33 IST" duration-ms="33368">
+  <suite started-at="2026-04-20T18:27:14 IST" name="Default suite" finished-at="2026-04-20T18:28:26 IST" duration-ms="72415">
     <groups>
     </groups>
-    <test started-at="2026-04-20T17:29:00 IST" name="Default test" finished-at="2026-04-20T17:29:33 IST" duration-ms="33368">
-      <class name="smartstructure.com.test.OrderTest">
-        <test-method is-config="true" signature="setup()[pri:0, instance:smartstructure.com.test.OrderTest@3b69e7d1]" started-at="2026-04-20T17:29:00 IST" name="setup" finished-at="2026-04-20T17:29:08 IST" duration-ms="7910" status="PASS">
+    <test started-at="2026-04-20T18:27:14 IST" name="Default test" finished-at="2026-04-20T18:28:26 IST" duration-ms="72415">
+      <class name="smartstructure.com.test.MediaTest">
+        <test-method is-config="true" signature="setup()[pri:0, instance:smartstructure.com.test.MediaTest@6a6cb05c]" started-at="2026-04-20T18:27:14 IST" name="setup" finished-at="2026-04-20T18:28:13 IST" duration-ms="59345" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setup -->
-        <test-method is-config="true" signature="navigateToOrders()[pri:0, instance:smartstructure.com.test.OrderTest@3b69e7d1]" started-at="2026-04-20T17:29:08 IST" name="navigateToOrders" finished-at="2026-04-20T17:29:09 IST" duration-ms="571" status="PASS">
+        <test-method is-config="true" signature="navigateToMediaPage()[pri:0, instance:smartstructure.com.test.MediaTest@6a6cb05c]" started-at="2026-04-20T18:28:13 IST" name="navigateToMediaPage" finished-at="2026-04-20T18:28:13 IST" duration-ms="6" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- navigateToOrders -->
-        <test-method signature="tc01_OrdersPageLoad()[pri:1, instance:smartstructure.com.test.OrderTest@3b69e7d1]" started-at="2026-04-20T17:29:09 IST" name="tc01_OrdersPageLoad" finished-at="2026-04-20T17:29:09 IST" duration-ms="14" status="PASS">
+        </test-method> <!-- navigateToMediaPage -->
+        <test-method signature="tc01_ListMedia()[pri:1, instance:smartstructure.com.test.MediaTest@6a6cb05c]" started-at="2026-04-20T18:28:13 IST" name="tc01_ListMedia" finished-at="2026-04-20T18:28:13 IST" duration-ms="58" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- tc01_OrdersPageLoad -->
-        <test-method is-config="true" signature="navigateToOrders()[pri:0, instance:smartstructure.com.test.OrderTest@3b69e7d1]" started-at="2026-04-20T17:29:09 IST" name="navigateToOrders" finished-at="2026-04-20T17:29:09 IST" duration-ms="500" status="PASS">
+        </test-method> <!-- tc01_ListMedia -->
+        <test-method is-config="true" signature="navigateToMediaPage()[pri:0, instance:smartstructure.com.test.MediaTest@6a6cb05c]" started-at="2026-04-20T18:28:13 IST" name="navigateToMediaPage" finished-at="2026-04-20T18:28:13 IST" duration-ms="6" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- navigateToOrders -->
-        <test-method signature="tc02_SearchFilter()[pri:2, instance:smartstructure.com.test.OrderTest@3b69e7d1]" started-at="2026-04-20T17:29:09 IST" name="tc02_SearchFilter" finished-at="2026-04-20T17:29:11 IST" duration-ms="2239" status="PASS">
+        </test-method> <!-- navigateToMediaPage -->
+        <test-method signature="tc02_SearchMedia()[pri:2, instance:smartstructure.com.test.MediaTest@6a6cb05c]" started-at="2026-04-20T18:28:13 IST" name="tc02_SearchMedia" finished-at="2026-04-20T18:28:16 IST" duration-ms="2403" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- tc02_SearchFilter -->
-        <test-method is-config="true" signature="navigateToOrders()[pri:0, instance:smartstructure.com.test.OrderTest@3b69e7d1]" started-at="2026-04-20T17:29:11 IST" name="navigateToOrders" finished-at="2026-04-20T17:29:12 IST" duration-ms="481" status="PASS">
+        </test-method> <!-- tc02_SearchMedia -->
+        <test-method is-config="true" signature="navigateToMediaPage()[pri:0, instance:smartstructure.com.test.MediaTest@6a6cb05c]" started-at="2026-04-20T18:28:16 IST" name="navigateToMediaPage" finished-at="2026-04-20T18:28:16 IST" duration-ms="7" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- navigateToOrders -->
-        <test-method signature="tc03_ViewDetails()[pri:3, instance:smartstructure.com.test.OrderTest@3b69e7d1]" started-at="2026-04-20T17:29:12 IST" name="tc03_ViewDetails" finished-at="2026-04-20T17:29:32 IST" duration-ms="20450" status="PASS">
+        </test-method> <!-- navigateToMediaPage -->
+        <test-method signature="tc03_ExportMediaData()[pri:3, instance:smartstructure.com.test.MediaTest@6a6cb05c]" started-at="2026-04-20T18:28:16 IST" name="tc03_ExportMediaData" finished-at="2026-04-20T18:28:18 IST" duration-ms="2074" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- tc03_ViewDetails -->
-        <test-method is-config="true" signature="navigateToOrders()[pri:0, instance:smartstructure.com.test.OrderTest@3b69e7d1]" started-at="2026-04-20T17:29:32 IST" name="navigateToOrders" finished-at="2026-04-20T17:29:33 IST" duration-ms="408" status="PASS">
+        </test-method> <!-- tc03_ExportMediaData -->
+        <test-method is-config="true" signature="navigateToMediaPage()[pri:0, instance:smartstructure.com.test.MediaTest@6a6cb05c]" started-at="2026-04-20T18:28:18 IST" name="navigateToMediaPage" finished-at="2026-04-20T18:28:18 IST" duration-ms="8" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- navigateToOrders -->
-        <test-method signature="tc04_ExportCheck()[pri:4, instance:smartstructure.com.test.OrderTest@3b69e7d1]" started-at="2026-04-20T17:29:33 IST" name="tc04_ExportCheck" finished-at="2026-04-20T17:29:33 IST" duration-ms="22" status="PASS">
+        </test-method> <!-- navigateToMediaPage -->
+        <test-method signature="tc04_UploadMedia()[pri:4, instance:smartstructure.com.test.MediaTest@6a6cb05c]" started-at="2026-04-20T18:28:18 IST" name="tc04_UploadMedia" finished-at="2026-04-20T18:28:24 IST" duration-ms="5923" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- tc04_ExportCheck -->
-        <test-method is-config="true" signature="navigateToOrders()[pri:0, instance:smartstructure.com.test.OrderTest@3b69e7d1]" started-at="2026-04-20T17:29:33 IST" name="navigateToOrders" finished-at="2026-04-20T17:29:33 IST" duration-ms="445" status="PASS">
+        </test-method> <!-- tc04_UploadMedia -->
+        <test-method is-config="true" signature="navigateToMediaPage()[pri:0, instance:smartstructure.com.test.MediaTest@6a6cb05c]" started-at="2026-04-20T18:28:24 IST" name="navigateToMediaPage" finished-at="2026-04-20T18:28:24 IST" duration-ms="7" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- navigateToOrders -->
-        <test-method signature="tc05_StatusFiltering()[pri:5, instance:smartstructure.com.test.OrderTest@3b69e7d1]" started-at="2026-04-20T17:29:33 IST" name="tc05_StatusFiltering" finished-at="2026-04-20T17:29:33 IST" duration-ms="31" status="PASS">
+        </test-method> <!-- navigateToMediaPage -->
+        <test-method signature="tc05_Pagination()[pri:5, instance:smartstructure.com.test.MediaTest@6a6cb05c]" started-at="2026-04-20T18:28:24 IST" name="tc05_Pagination" finished-at="2026-04-20T18:28:24 IST" duration-ms="17" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- tc05_StatusFiltering -->
-        <test-method is-config="true" signature="teardown()[pri:0, instance:smartstructure.com.test.OrderTest@3b69e7d1]" started-at="2026-04-20T17:29:33 IST" name="teardown" finished-at="2026-04-20T17:29:33 IST" duration-ms="215" status="PASS">
+        </test-method> <!-- tc05_Pagination -->
+        <test-method is-config="true" signature="navigateToMediaPage()[pri:0, instance:smartstructure.com.test.MediaTest@6a6cb05c]" started-at="2026-04-20T18:28:24 IST" name="navigateToMediaPage" finished-at="2026-04-20T18:28:24 IST" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToMediaPage -->
+        <test-method signature="tc06_DeleteMedia()[pri:6, instance:smartstructure.com.test.MediaTest@6a6cb05c]" started-at="2026-04-20T18:28:24 IST" name="tc06_DeleteMedia" finished-at="2026-04-20T18:28:26 IST" duration-ms="2213" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tc06_DeleteMedia -->
+        <test-method is-config="true" signature="teardown()[pri:0, instance:smartstructure.com.test.MediaTest@6a6cb05c]" started-at="2026-04-20T18:28:26 IST" name="teardown" finished-at="2026-04-20T18:28:26 IST" duration-ms="248" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- teardown -->
-      </class> <!-- smartstructure.com.test.OrderTest -->
+      </class> <!-- smartstructure.com.test.MediaTest -->
     </test> <!-- Default test -->
   </suite> <!-- Default suite -->
 </testng-results>
