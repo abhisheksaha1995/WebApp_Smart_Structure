@@ -1,85 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="8" passed="8" failed="0" skipped="0">
+<testng-results ignored="0" total="7" passed="7" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-04-17T14:44:41 IST" name="Default suite" finished-at="2026-04-17T14:45:49 IST" duration-ms="68061">
+  <suite started-at="2026-04-17T15:40:29 IST" name="Default suite" finished-at="2026-04-17T15:41:52 IST" duration-ms="82854">
     <groups>
     </groups>
-    <test started-at="2026-04-17T14:44:41 IST" name="Default test" finished-at="2026-04-17T14:45:49 IST" duration-ms="68061">
-      <class name="smartstructure.com.test.BrandcategoryTest">
-        <test-method is-config="true" signature="setup()[pri:0, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:44:41 IST" name="setup" finished-at="2026-04-17T14:44:49 IST" duration-ms="8388" status="PASS">
+    <test started-at="2026-04-17T15:40:29 IST" name="Default test" finished-at="2026-04-17T15:41:52 IST" duration-ms="82854">
+      <class name="smartstructure.com.test.BannerCreateTest">
+        <test-method is-config="true" signature="setup()[pri:0, instance:smartstructure.com.test.BannerCreateTest@4c12331b]" started-at="2026-04-17T15:40:29 IST" name="setup" finished-at="2026-04-17T15:40:37 IST" duration-ms="7847" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setup -->
-        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:44:49 IST" name="navigateToListPage" finished-at="2026-04-17T14:44:50 IST" duration-ms="571" status="PASS">
+        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BannerCreateTest@4c12331b]" started-at="2026-04-17T15:40:37 IST" name="navigateToListPage" finished-at="2026-04-17T15:40:38 IST" duration-ms="526" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- navigateToListPage -->
-        <test-method signature="tc01_BrandCategoryPageLoad()[pri:1, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:44:50 IST" name="tc01_BrandCategoryPageLoad" finished-at="2026-04-17T14:44:50 IST" duration-ms="18" status="PASS">
+        <test-method signature="tc01_BannerPageLoad()[pri:1, instance:smartstructure.com.test.BannerCreateTest@4c12331b]" started-at="2026-04-17T15:40:38 IST" name="tc01_BannerPageLoad" finished-at="2026-04-17T15:40:38 IST" duration-ms="19" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- tc01_BrandCategoryPageLoad -->
-        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:44:50 IST" name="navigateToListPage" finished-at="2026-04-17T14:44:50 IST" duration-ms="475" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- navigateToListPage -->
-        <test-method signature="tc02_BrandCategorySearch()[pri:2, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:44:50 IST" name="tc02_BrandCategorySearch" finished-at="2026-04-17T14:44:53 IST" duration-ms="2208" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tc02_BrandCategorySearch -->
-        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:44:53 IST" name="navigateToListPage" finished-at="2026-04-17T14:44:53 IST" duration-ms="538" status="PASS">
+        </test-method> <!-- tc01_BannerPageLoad -->
+        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BannerCreateTest@4c12331b]" started-at="2026-04-17T15:40:38 IST" name="navigateToListPage" finished-at="2026-04-17T15:40:38 IST" duration-ms="404" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- navigateToListPage -->
-        <test-method signature="tc03_AddBrandCategoryWithValidation()[pri:3, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:44:53 IST" name="tc03_AddBrandCategoryWithValidation" finished-at="2026-04-17T14:44:57 IST" duration-ms="4029" status="PASS">
+        <test-method signature="tc02_BannerSearch()[pri:2, instance:smartstructure.com.test.BannerCreateTest@4c12331b]" started-at="2026-04-17T15:40:38 IST" name="tc02_BannerSearch" finished-at="2026-04-17T15:40:40 IST" duration-ms="2215" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- tc03_AddBrandCategoryWithValidation -->
-        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:44:57 IST" name="navigateToListPage" finished-at="2026-04-17T14:44:58 IST" duration-ms="818" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- navigateToListPage -->
-        <test-method signature="tc04_EditBrandCategory()[pri:4, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:44:58 IST" name="tc04_EditBrandCategory" finished-at="2026-04-17T14:45:00 IST" duration-ms="1548" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tc04_EditBrandCategory -->
-        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:45:00 IST" name="navigateToListPage" finished-at="2026-04-17T14:45:01 IST" duration-ms="1100" status="PASS">
+        </test-method> <!-- tc02_BannerSearch -->
+        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BannerCreateTest@4c12331b]" started-at="2026-04-17T15:40:40 IST" name="navigateToListPage" finished-at="2026-04-17T15:40:41 IST" duration-ms="490" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- navigateToListPage -->
-        <test-method signature="tc05_ViewDetails()[pri:5, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:45:01 IST" name="tc05_ViewDetails" finished-at="2026-04-17T14:45:01 IST" duration-ms="571" status="PASS">
+        <test-method signature="tc03_AddBannerWithValidation()[pri:3, instance:smartstructure.com.test.BannerCreateTest@4c12331b]" started-at="2026-04-17T15:40:41 IST" name="tc03_AddBannerWithValidation" finished-at="2026-04-17T15:40:43 IST" duration-ms="2247" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tc03_AddBannerWithValidation -->
+        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BannerCreateTest@4c12331b]" started-at="2026-04-17T15:40:43 IST" name="navigateToListPage" finished-at="2026-04-17T15:40:44 IST" duration-ms="544" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToListPage -->
+        <test-method signature="tc04_EditBanner()[pri:4, instance:smartstructure.com.test.BannerCreateTest@4c12331b]" started-at="2026-04-17T15:40:44 IST" name="tc04_EditBanner" finished-at="2026-04-17T15:40:45 IST" duration-ms="1425" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tc04_EditBanner -->
+        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BannerCreateTest@4c12331b]" started-at="2026-04-17T15:40:45 IST" name="navigateToListPage" finished-at="2026-04-17T15:40:46 IST" duration-ms="687" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- navigateToListPage -->
+        <test-method signature="tc05_ViewDetails()[pri:5, instance:smartstructure.com.test.BannerCreateTest@4c12331b]" started-at="2026-04-17T15:40:46 IST" name="tc05_ViewDetails" finished-at="2026-04-17T15:41:07 IST" duration-ms="21363" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tc05_ViewDetails -->
-        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:45:01 IST" name="navigateToListPage" finished-at="2026-04-17T14:45:02 IST" duration-ms="499" status="PASS">
+        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BannerCreateTest@4c12331b]" started-at="2026-04-17T15:41:07 IST" name="navigateToListPage" finished-at="2026-04-17T15:41:08 IST" duration-ms="685" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- navigateToListPage -->
-        <test-method signature="tc06_ExportData()[pri:6, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:45:02 IST" name="tc06_ExportData" finished-at="2026-04-17T14:45:04 IST" duration-ms="2040" status="PASS">
+        <test-method signature="tc06_Pagination()[pri:6, instance:smartstructure.com.test.BannerCreateTest@4c12331b]" started-at="2026-04-17T15:41:08 IST" name="tc06_Pagination" finished-at="2026-04-17T15:41:29 IST" duration-ms="20868" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- tc06_ExportData -->
-        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:45:04 IST" name="navigateToListPage" finished-at="2026-04-17T14:45:04 IST" duration-ms="536" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- navigateToListPage -->
-        <test-method signature="tc07_Pagination()[pri:7, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:45:04 IST" name="tc07_Pagination" finished-at="2026-04-17T14:45:25 IST" duration-ms="20607" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tc07_Pagination -->
-        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:45:25 IST" name="navigateToListPage" finished-at="2026-04-17T14:45:26 IST" duration-ms="495" status="PASS">
+        </test-method> <!-- tc06_Pagination -->
+        <test-method is-config="true" signature="navigateToListPage()[pri:0, instance:smartstructure.com.test.BannerCreateTest@4c12331b]" started-at="2026-04-17T15:41:29 IST" name="navigateToListPage" finished-at="2026-04-17T15:41:29 IST" duration-ms="550" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- navigateToListPage -->
-        <test-method signature="tc08_DeleteBrandCategory()[pri:8, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:45:26 IST" name="tc08_DeleteBrandCategory" finished-at="2026-04-17T14:45:49 IST" duration-ms="23203" status="PASS">
+        <test-method signature="tc07_DeleteBanner()[pri:7, instance:smartstructure.com.test.BannerCreateTest@4c12331b]" started-at="2026-04-17T15:41:29 IST" name="tc07_DeleteBanner" finished-at="2026-04-17T15:41:52 IST" duration-ms="22643" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- tc08_DeleteBrandCategory -->
-        <test-method is-config="true" signature="teardown()[pri:0, instance:smartstructure.com.test.BrandcategoryTest@1165b38]" started-at="2026-04-17T14:45:49 IST" name="teardown" finished-at="2026-04-17T14:45:49 IST" duration-ms="291" status="PASS">
+        </test-method> <!-- tc07_DeleteBanner -->
+        <test-method is-config="true" signature="teardown()[pri:0, instance:smartstructure.com.test.BannerCreateTest@4c12331b]" started-at="2026-04-17T15:41:52 IST" name="teardown" finished-at="2026-04-17T15:41:52 IST" duration-ms="260" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- teardown -->
-      </class> <!-- smartstructure.com.test.BrandcategoryTest -->
+      </class> <!-- smartstructure.com.test.BannerCreateTest -->
     </test> <!-- Default test -->
   </suite> <!-- Default suite -->
 </testng-results>

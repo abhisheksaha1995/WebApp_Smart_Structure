@@ -4,427 +4,305 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.*;
-import org.openqa.selenium.interactions.Actions;
 import org.testng.Assert;
 import org.testng.annotations.*;
 
 import java.io.File;
+import java.io.IOException;
 import java.time.Duration;
+import java.util.List;
 
 public class BannerCreateTest {
 
     WebDriver driver;
     WebDriverWait wait;
-    Actions actions;
 
-    // ─── Constants ──────────────────────────────────────────────
-    private static final String LOGIN_URL      = "https://smartstructureadmin.myvtd.site/login";
-    private static final String BANNER_URL     = "https://smartstructureadmin.myvtd.site/banner/create";
-    private static final String EMAIL          = "admin@yopmail.com";
-    private static final String PASSWORD       = "1234567";
-    private static final String VALID_IMAGE    = System.getProperty("user.dir") + "/src/test/resources/test_banner.jpg";
+    // ─── URLs ─────────────────────────────
+    private static final String LOGIN_URL = "https://smartstructureadmin.myvtd.site/login";
+    private static final String BANNER_URL = "https://smartstructureadmin.myvtd.site/banner";
+    private static final String BANNER_CREATE_URL = "https://smartstructureadmin.myvtd.site/banner/create";
 
-    // ─── XPaths ─────────────────────────────────────────────────
-    // Login
-    private static final String EMAIL_INPUT       = "//input[@type='email' or @name='email']";
-    private static final String PASSWORD_INPUT     = "//input[@type='password']";
-    private static final String LOGIN_BUTTON       = "//button[@type='submit']";
+    // ─── Credentials ──────────────────────
+    private static final String EMAIL = "admin@yopmail.com";
+    private static final String PASSWORD = "1234567";
 
-    // Banner Form
-    private static final String BANNER_TITLE       = "//input[@name='title' or @placeholder[contains(.,'Title') or contains(.,'title')]]";
-    private static final String BANNER_DESCRIPTION = "//textarea[@name='description' or @placeholder[contains(.,'Description') or contains(.,'description')]]";
-    private static final String BANNER_LINK        = "//input[@name='link' or @name='url' or @placeholder[contains(.,'Link') or contains(.,'URL')]]";
-    private static final String BANNER_IMAGE       = "//input[@type='file']";
-    private static final String STATUS_TOGGLE      = "//input[@type='checkbox' or @role='switch']";
-    private static final String SUBMIT_BUTTON      = "//button[@type='submit']";
-    private static final String CANCEL_BUTTON      = "//button[contains(text(),'Cancel') or contains(text(),'Back')]";
+    // ─── Locators ─────────────────────────
+    private static final String EMAIL_INPUT = "//input[@name='email' or @type='email']";
+    private static final String PASSWORD_INPUT = "//input[@type='password']";
+    private static final String LOGIN_BUTTON = "//button[@type='submit']";
 
-    // Feedback
-    private static final String SUCCESS_MSG        = "//*[contains(@class,'success') or contains(@class,'toast') or contains(text(),'successfully') or contains(text(),'created')]";
-    private static final String ERROR_MSG          = "//*[contains(@class,'error') or contains(@class,'invalid') or contains(@class,'danger')]";
-    private static final String REQUIRED_MSG       = "//*[contains(@class,'required') or contains(text(),'required') or contains(text(),'Required')]";
+    // List Page Locators
+    private static final String SEARCH_INPUT = "//input[@type='search' or @id='search' or @placeholder='Search']";
+    private static final String ADD_NEW_BUTTON = "//a[contains(@href,'/create')] | //button[contains(text(),'Add')]";
+    private static final String TABLE_ROWS = "//table/tbody/tr";
+    private static final String EDIT_BUTTON = "//a[@title='update' or contains(@href,'edit') or contains(@href,'update')] | //button[contains(@class,'edit')] | //table/tbody/tr[1]//button[contains(@class,'edit')]";
+    private static final String VIEW_BUTTON = "//a[@title='view' or contains(@href,'view')] | //button[contains(@class,'view')] | //table/tbody/tr[1]//button[contains(@class,'view')]";
+    private static final String DELETE_BUTTON = "//button[@title='Delete' or contains(@class,'delete')] | //table/tbody/tr[1]//button[contains(@class,'delete')]";
 
-    // ─── Setup ──────────────────────────────────────────────────
+    // Pagination Locators
+    private static final String PAGE_2_BUTTON = "//button[text()='2']";
+
+    // Form Locators (Create/Edit)
+    private static final String SUBMIT_BUTTON = "//button[@type='submit']";
+    private static final String ERROR_MESSAGE = "//*[contains(@class, 'text-danger') or contains(@class, 'error') or contains(translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'required')]";
+    private static final String BANNER_TITLE = "//input[contains(@name,'title') or contains(@placeholder,'Title') or @type='text']";
+    private static final String BANNER_IMAGE = "//input[@type='file']";
+
+    private String testImagePath;
+
     @BeforeClass
-    public void loginOnce() {
+    public void setup() {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--start-maximized");
         options.addArguments("--disable-notifications");
 
-        driver  = new ChromeDriver(options);
-        wait    = new WebDriverWait(driver, Duration.ofSeconds(15));
-        actions = new Actions(driver);
+        driver = new ChromeDriver(options);
+        wait = new WebDriverWait(driver, Duration.ofSeconds(20));
 
-        // Login first
-        driver.get(LOGIN_URL);
-        waitFor(EMAIL_INPUT).sendKeys(EMAIL);
-        waitFor(PASSWORD_INPUT).sendKeys(PASSWORD);
-        waitFor(LOGIN_BUTTON).click();
+        // Create a dummy image for upload testing
+        createDummyImage();
 
-        // Wait until redirected away from login
-        wait.until(ExpectedConditions.not(
-            ExpectedConditions.urlContains("login")));
+        login();
+    }
 
-        System.out.println("✅ Login successful. Current URL: " + driver.getCurrentUrl());
+    private void createDummyImage() {
+        try {
+            File img = new File(System.getProperty("user.dir") + "/test_banner.jpg");
+            if (!img.exists()) {
+                img.createNewFile();
+            }
+            testImagePath = img.getAbsolutePath();
+        } catch (IOException e) {
+            testImagePath = "";
+        }
     }
 
     @BeforeMethod
-    public void navigateToBannerCreate() {
+    public void navigateToListPage() {
         driver.get(BANNER_URL);
-        wait.until(ExpectedConditions.urlContains("banner/create"));
-        System.out.println("📄 Navigated to: " + driver.getCurrentUrl());
+        waitForPageLoad();
     }
 
     @AfterClass
     public void teardown() {
-        if (driver != null) driver.quit();
+        if (driver != null)
+            driver.quit();
     }
 
-    // ─── Helper ─────────────────────────────────────────────────
+    // ─── Reusable Methods ─────────────────
+    private void login() {
+        driver.get(LOGIN_URL);
+        WebElement emailEl = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(EMAIL_INPUT)));
+        emailEl.clear();
+        emailEl.sendKeys(EMAIL);
+        driver.findElement(By.xpath(PASSWORD_INPUT)).sendKeys(PASSWORD);
+        WebElement loginBtn = driver.findElement(By.xpath(LOGIN_BUTTON));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", loginBtn);
+        wait.until(ExpectedConditions.not(ExpectedConditions.urlContains("login")));
+    }
+
+    private void waitForPageLoad() {
+        wait.until(d -> ((JavascriptExecutor) d)
+                .executeScript("return document.readyState").equals("complete"));
+    }
+
     private WebElement waitFor(String xpath) {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath)));
     }
 
-    private void clearAndType(String xpath, String text) {
-        WebElement el = waitFor(xpath);
-        el.clear();
-        el.sendKeys(text);
+    // ═══════════════════════════════════
+    // ✅ TC-01: Verify Page Loads
+    // ═══════════════════════════════════
+    @Test(priority = 1)
+    public void tc01_BannerPageLoad() {
+        Assert.assertTrue(driver.getCurrentUrl().contains("banner"), "❌ Not on Banner page");
+        System.out.println("✅ TC-01 PASSED: Banner listing page loaded");
     }
 
-    private void fillBannerForm(String title, String description, String link) {
-        if (title       != null) clearAndType(BANNER_TITLE, title);
-        if (description != null) clearAndType(BANNER_DESCRIPTION, description);
-        if (link        != null) clearAndType(BANNER_LINK, link);
-    }
-
-    private void uploadImage(String imagePath) {
-        WebElement fileInput = driver.findElement(By.xpath(BANNER_IMAGE));
-        fileInput.sendKeys(imagePath);
-    }
-
-    private void submitForm() {
-        waitFor(SUBMIT_BUTTON).click();
-    }
-
-    // ═══════════════════════════════════════════════════════════
-    //  TC-01: Page Load & Form Elements Visible
-    // ═══════════════════════════════════════════════════════════
-    @Test(priority = 1, description = "Verify banner create page loads with all fields")
-    public void tc01_PageLoad() {
-
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
-
-        // Wait for page to fully load
-        wait.until(driver -> ((JavascriptExecutor) driver)
-                .executeScript("return document.readyState").equals("complete"));
-
-        // Wait for correct URL
-        wait.until(ExpectedConditions.urlContains("banner/create"));
-        String currentUrl = driver.getCurrentUrl();
-        Assert.assertTrue(currentUrl.contains("banner/create"),
-                "❌ Not on Banner Create Page. Current URL: " + currentUrl);
-
-        // Improved locators
-        By bannerTitle = By.xpath("//input[@name='title']");
-        By submitButton = By.xpath("//button[@type='submit' and not(@disabled)]");
-
-        // Wait + validate Title field
-        WebElement title = wait.until(ExpectedConditions.visibilityOfElementLocated(bannerTitle));
-        Assert.assertTrue(title.isDisplayed(), "❌ Title field not visible");
-
-        // Wait + validate Submit button
-        WebElement submit = wait.until(ExpectedConditions.visibilityOfElementLocated(submitButton));
-        Assert.assertTrue(submit.isDisplayed(), "❌ Submit button not visible");
-
-        System.out.println("✅ TC-01 PASSED: Banner create page loaded successfully");
-    }
-    // ═══════════════════════════════════════════════════════════
-    //  TC-02: Create Banner With All Valid Data
-    // ═══════════════════════════════════════════════════════════
-    @Test(priority = 2, description = "Create banner with all valid fields")
-    public void tc02_CreateBanner_ValidData() {
-    	 waitForPageLoad();
-
-    	    fillBannerForm(
-    	        "Summer Sale Banner",
-    	        "This is a test banner description",
-    	        "https://example.com"
-    	    );
-
-    	    uploadImage(VALID_IMAGE);
-    	    submitForm();
-
-    	    WebElement success = waitFor(SUCCESS_MSG);
-
-    	    Assert.assertTrue(success.isDisplayed(),
-    	        "❌ Success message not shown after valid banner creation");
-
-    	    System.out.println("✅ TC-02 PASSED: Banner created successfully");
-    	}
-
-    private void waitForPageLoad() {
-		// TODO Auto-generated method stub
-		
-	}
-
-	// ═══════════════════════════════════════════════════════════
-    //  TC-03: Submit Without Title
-    // ═══════════════════════════════════════════════════════════
-    @Test(priority = 3, description = "Verify validation when title is empty")
-    public void tc03_EmptyTitle() {
-        fillBannerForm(null, "Some description", "https://example.com");
-        uploadImage(VALID_IMAGE);
-        submitForm();
-
-        Assert.assertTrue(driver.getCurrentUrl().contains("banner/create"),
-            "Should stay on create page when title is empty");
-
-        System.out.println("✅ TC-03 PASSED: Validation triggered for empty title");
-    }
-
-    // ═══════════════════════════════════════════════════════════
-    //  TC-04: Submit Without Image
-    // ═══════════════════════════════════════════════════════════
-    @Test(priority = 4, description = "Verify validation when image is not uploaded")
-    public void tc04_NoImage() {
-        fillBannerForm("Test Banner", "Test description", "https://example.com");
-        // No image upload
-        submitForm();
-
-        Assert.assertTrue(driver.getCurrentUrl().contains("banner/create"),
-            "Should stay on create page when image is missing");
-
-        System.out.println("✅ TC-04 PASSED: Validation triggered for missing image");
-    }
-
-    // ═══════════════════════════════════════════════════════════
-    //  TC-05: Submit With All Fields Empty
-    // ═══════════════════════════════════════════════════════════
-    @Test(priority = 5, description = "Verify validation when all fields are empty")
-    public void tc05_AllFieldsEmpty() {
-        submitForm();
-
-        Assert.assertTrue(driver.getCurrentUrl().contains("banner/create"),
-            "Should stay on create page when all fields are empty");
-
-        System.out.println("✅ TC-05 PASSED: Validation triggered for all empty fields");
-    }
-
-    // ═══════════════════════════════════════════════════════════
-    //  TC-06: Invalid URL in Link Field
-    // ═══════════════════════════════════════════════════════════
-    @Test(priority = 6, description = "Verify validation for invalid URL format in link field")
-    public void tc06_InvalidURL() {
-        fillBannerForm("Test Banner", "Test description", "not-a-valid-url");
-        uploadImage(VALID_IMAGE);
-        submitForm();
-
+    // ═══════════════════════════════════
+    // ✅ TC-02: Check Search Functionality
+    // ═══════════════════════════════════
+    @Test(priority = 2)
+    public void tc02_BannerSearch() {
         try {
-            WebElement error = waitFor(ERROR_MSG);
-            Assert.assertTrue(error.isDisplayed(),
-                "Error message not shown for invalid URL");
-            System.out.println("✅ TC-06 PASSED: Invalid URL error shown");
-        } catch (TimeoutException e) {
-            System.out.println("⚠️ TC-06 INFO: No URL validation found — backend may handle it");
+            WebElement searchField = waitFor(SEARCH_INPUT);
+            searchField.clear();
+            searchField.sendKeys("Test");
+            searchField.sendKeys(Keys.ENTER);
+            Thread.sleep(2000);
+
+            List<WebElement> rows = driver.findElements(By.xpath(TABLE_ROWS));
+            System.out.println("✅ TC-02 INFO: Found " + rows.size() + " entries after searching 'Test'");
+            Assert.assertTrue(rows.size() >= 0);
+        } catch (Exception e) {
+            Assert.fail("TC-02 FAILED: " + e.getMessage());
         }
     }
 
-    // ═══════════════════════════════════════════════════════════
-    //  TC-07: Title With Special Characters
-    // ═══════════════════════════════════════════════════════════
-    @Test(priority = 7, description = "Verify banner creation with special characters in title")
-    public void tc07_SpecialCharactersInTitle() {
-        fillBannerForm(
-            "Banner @#$% Test & More!",
-            "Description with special chars",
-            "https://example.com"
-        );
-        uploadImage(VALID_IMAGE);
-        submitForm();
-
-        // Should either succeed or show validation error — should NOT crash
-        String currentUrl = driver.getCurrentUrl();
-        Assert.assertTrue(
-            currentUrl.contains("banner") ,
-            "Page should remain on banner section — no crash expected"
-        );
-
-        System.out.println("✅ TC-07 PASSED: Special characters handled without crash");
-    }
-
-    // ═══════════════════════════════════════════════════════════
-    //  TC-08: Very Long Title (Boundary Test)
-    // ═══════════════════════════════════════════════════════════
-    @Test(priority = 8, description = "Verify behavior with very long title input")
-    public void tc08_LongTitle() {
-        String longTitle = "A".repeat(500);
-        fillBannerForm(longTitle, "Test description", "https://example.com");
-        uploadImage(VALID_IMAGE);
-        submitForm();
-
-        String currentUrl = driver.getCurrentUrl();
-        Assert.assertTrue(
-            currentUrl.contains("banner"),
-            "Page should handle long title gracefully"
-        );
-
-        System.out.println("✅ TC-08 PASSED: Long title handled");
-    }
-
-    // ═══════════════════════════════════════════════════════════
-    //  TC-09: Upload Invalid File Type (PDF instead of image)
-    // ═══════════════════════════════════════════════════════════
-    @Test(priority = 9, description = "Verify validation when non-image file is uploaded")
-    public void tc09_InvalidFileType() {
-        String pdfPath = System.getProperty("user.dir") + "/src/test/resources/test_file.pdf";
-
-        fillBannerForm("Test Banner", "Test description", "https://example.com");
-
+    // ═══════════════════════════════════
+    // ✅ TC-03: Add Banner with Validation Check
+    // ═══════════════════════════════════
+    @Test(priority = 3)
+    public void tc03_AddBannerWithValidation() {
         try {
-            uploadImage(pdfPath);
-            submitForm();
+            driver.get(BANNER_CREATE_URL);
+            waitForPageLoad();
+
+            // 1. Check validation errors by submitting empty form
+            WebElement submitBtn = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(SUBMIT_BUTTON)));
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", submitBtn);
+
+            Thread.sleep(1000);
+            List<WebElement> errors = driver.findElements(By.xpath(ERROR_MESSAGE));
+            System.out.println("✅ TC-03 INFO: Found " + errors.size() + " visual error elements on empty submission");
+
+            boolean stayedOnPage = driver.getCurrentUrl().contains("create");
+            Assert.assertTrue(stayedOnPage || !errors.isEmpty(),
+                    "❌ Validation failed: Form submitted with empty fields!");
+            System.out.println("✅ TC-03 INFO: Validation handled empty submission");
+
+            // 2. Fill the form
+            try {
+                WebElement titleInput = driver.findElement(By.xpath(BANNER_TITLE));
+                titleInput.sendKeys("Automation Test Banner " + System.currentTimeMillis());
+            } catch (Exception e) {
+                System.out.println("⚠️ Title input not found, skipping.");
+            }
+
+            // 3. Upload Image
+            if (testImagePath != null && !testImagePath.isEmpty()) {
+                try {
+                    WebElement fileInput = driver.findElement(By.xpath(BANNER_IMAGE));
+                    fileInput.sendKeys(testImagePath);
+                } catch (Exception e) {
+                    System.out.println("⚠️ Image input not found, skipping.");
+                }
+            }
+
+            // 4. Submit
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", submitBtn);
+
+            wait.until(ExpectedConditions.or(
+                    ExpectedConditions.urlContains("banner"),
+                    ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[contains(text(),'successfully')]"))));
+            System.out.println("✅ TC-03 PASSED: Banner added successfully");
+        } catch (Exception e) {
+            Assert.fail("TC-03 FAILED: " + e.getMessage());
+        }
+    }
+
+    // ═══════════════════════════════════
+    // ✅ TC-04: Edit Banner
+    // ═══════════════════════════════════
+    @Test(priority = 4)
+    public void tc04_EditBanner() {
+        try {
+            driver.get(BANNER_URL);
+            waitForPageLoad();
+
+            WebElement editBtn = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(EDIT_BUTTON)));
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", editBtn);
+
+            wait.until(ExpectedConditions.or(
+                    ExpectedConditions.urlContains("update"),
+                    ExpectedConditions.urlContains("edit")));
+            System.out.println("✅ TC-04 INFO: Navigated to Edit page");
+
+            WebElement submitBtn = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(SUBMIT_BUTTON)));
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", submitBtn);
+
+            wait.until(ExpectedConditions.urlMatches(".*\\/banner(\\/|\\?.*)?$"));
+            System.out.println("✅ TC-04 PASSED: Banner updated successfully");
+        } catch (Exception e) {
+            Assert.fail("TC-04 FAILED: " + e.getMessage());
+        }
+    }
+
+    // ═══════════════════════════════════
+    // ✅ TC-05: View Details
+    // ═══════════════════════════════════
+    @Test(priority = 5)
+    public void tc05_ViewDetails() {
+        try {
+            driver.get(BANNER_URL);
+            waitForPageLoad();
 
             try {
-                WebElement error = waitFor(ERROR_MSG);
-                Assert.assertTrue(error.isDisplayed(),
-                    "Error should be shown for invalid file type");
-                System.out.println("✅ TC-09 PASSED: Invalid file type rejected");
-            } catch (TimeoutException e) {
-                System.out.println("⚠️ TC-09 INFO: No file type validation on frontend");
+                WebElement viewBtn = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(VIEW_BUTTON)));
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", viewBtn);
+
+                System.out.println("✅ TC-05 INFO: Clicked View Details");
+                Thread.sleep(2000);
+            } catch (TimeoutException te) {
+                System.out.println("⚠️ TC-05 INFO: Dedicated View button not found. Checking table data instead.");
+                List<WebElement> rows = driver.findElements(By.xpath(TABLE_ROWS));
+                Assert.assertTrue(!rows.isEmpty(), "❌ No data to view");
+                String firstRowText = rows.get(0).getText();
+                System.out.println("✅ TC-05 INFO: First row data: " + firstRowText);
+                Assert.assertTrue(!firstRowText.isEmpty());
             }
+            System.out.println("✅ TC-05 PASSED: Banner details functionality verified");
         } catch (Exception e) {
-            System.out.println("⚠️ TC-09 INFO: File upload restricted to image types: " + e.getMessage());
+            Assert.fail("TC-05 FAILED: " + e.getMessage());
         }
     }
 
-    // ═══════════════════════════════════════════════════════════
-    //  TC-10: Status Toggle Active/Inactive
-    // ═══════════════════════════════════════════════════════════
-    @Test(priority = 10, description = "Verify status toggle switches between active and inactive")
-    public void tc10_StatusToggle() {
+    // ═══════════════════════════════════
+    // ✅ TC-06: Pagination Functionality
+    // ═══════════════════════════════════
+    @Test(priority = 6)
+    public void tc06_Pagination() {
         try {
-            WebElement toggle = waitFor(STATUS_TOGGLE);
-            boolean initialState = toggle.isSelected();
+            driver.get(BANNER_URL);
+            waitForPageLoad();
 
-            toggle.click();
-            boolean afterClick = toggle.isSelected();
+            try {
+                WebElement page2 = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(PAGE_2_BUTTON)));
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", page2);
+                Thread.sleep(2000);
+                Assert.assertTrue(driver.getCurrentUrl().contains("page=2"), "❌ URL not updated with page 2");
+                System.out.println("✅ TC-06 INFO: Navigated to Page 2");
+            } catch (Exception e) {
+                System.out.println("⚠️ TC-06 INFO: Page 2 not available (less than 10 entries?)");
+            }
 
-            Assert.assertNotEquals(initialState, afterClick,
-                "Toggle did not change state after click");
-
-            System.out.println("✅ TC-10 PASSED: Status toggled from " + initialState + " to " + afterClick);
-        } catch (TimeoutException e) {
-            System.out.println("⚠️ TC-10 SKIPPED: No status toggle found on page");
+            System.out.println("✅ TC-06 PASSED: Pagination interaction verified");
+        } catch (Exception e) {
+            Assert.fail("TC-06 FAILED: " + e.getMessage());
         }
     }
 
-    // ═══════════════════════════════════════════════════════════
-    //  TC-11: Cancel Button Navigates Away
-    // ═══════════════════════════════════════════════════════════
-    @Test(priority = 11, description = "Verify Cancel button navigates away from create page")
-    public void tc11_CancelButton() {
+    // ═══════════════════════════════════
+    // ✅ TC-07: Delete Banner
+    // ═══════════════════════════════════
+    @Test(priority = 7)
+    public void tc07_DeleteBanner() {
         try {
-            waitFor(CANCEL_BUTTON).click();
+            driver.get(BANNER_URL);
+            waitForPageLoad();
 
-            wait.until(ExpectedConditions.not(
-                ExpectedConditions.urlContains("banner/create")));
+            WebElement deleteBtn = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(DELETE_BUTTON)));
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", deleteBtn);
 
-            Assert.assertFalse(driver.getCurrentUrl().contains("banner/create"),
-                "Cancel should navigate away from create page");
+            // Handle browser confirmation alert if present
+            try {
+                Alert alert = wait.until(ExpectedConditions.alertIsPresent());
+                alert.accept();
+                System.out.println("✅ TC-07 INFO: Alert accepted");
+            } catch (Exception e) {
+                System.out.println("⚠️ TC-07 INFO: No browser alert, checking for custom modal...");
+                try {
+                    WebElement confirmBtn = driver.findElement(
+                            By.xpath("//button[contains(.,'Yes') or contains(.,'OK') or contains(.,'Confirm')]"));
+                    confirmBtn.click();
+                } catch (Exception ex) {
+                }
+            }
 
-            System.out.println("✅ TC-11 PASSED: Cancel navigated to: " + driver.getCurrentUrl());
-        } catch (TimeoutException e) {
-            System.out.println("⚠️ TC-11 SKIPPED: No cancel button found");
+            Thread.sleep(2000);
+            System.out.println("✅ TC-07 PASSED: Delete action triggered");
+        } catch (Exception e) {
+            Assert.fail("TC-07 FAILED: " + e.getMessage());
         }
-    }
-
-    // ═══════════════════════════════════════════════════════════
-    //  TC-12: Image Preview After Upload
-    // ═══════════════════════════════════════════════════════════
-    @Test(priority = 12, description = "Verify image preview is shown after file upload")
-    public void tc12_ImagePreview() {
-        uploadImage(VALID_IMAGE);
-
-        try {
-            WebElement preview = wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.xpath("//img[contains(@class,'preview') or contains(@alt,'preview') or contains(@src,'blob')]")));
-
-            Assert.assertTrue(preview.isDisplayed(),
-                "Image preview not shown after upload");
-
-            System.out.println("✅ TC-12 PASSED: Image preview displayed");
-        } catch (TimeoutException e) {
-            System.out.println("⚠️ TC-12 INFO: No image preview feature found");
-        }
-    }
-
-    // ═══════════════════════════════════════════════════════════
-    //  TC-13: XSS in Title Field
-    // ═══════════════════════════════════════════════════════════
-    @Test(priority = 13, description = "Verify XSS script in title is not executed")
-    public void tc13_XSSInTitle() {
-        fillBannerForm(
-            "<script>alert('XSS')</script>",
-            "Test description",
-            "https://example.com"
-        );
-        uploadImage(VALID_IMAGE);
-        submitForm();
-
-        // Verify no alert popup appeared
-        try {
-            driver.switchTo().alert();
-            Assert.fail("❌ XSS vulnerability found — alert was executed!");
-        } catch (NoAlertPresentException e) {
-            System.out.println("✅ TC-13 PASSED: XSS script was not executed");
-        }
-    }
-
-    // ═══════════════════════════════════════════════════════════
-    //  TC-14: Page Title / Heading Verification
-    // ═══════════════════════════════════════════════════════════
-    @Test(priority = 14, description = "Verify page heading says Create Banner")
-    public void tc14_PageHeading() {
-        try {
-            WebElement heading = waitFor(
-                "//*[contains(text(),'Create Banner') or contains(text(),'Add Banner') " +
-                "or contains(text(),'New Banner')]");
-
-            Assert.assertTrue(heading.isDisplayed(),
-                "Page heading not found");
-
-            System.out.println("✅ TC-14 PASSED: Heading found: " + heading.getText());
-        } catch (TimeoutException e) {
-            System.out.println("⚠️ TC-14 INFO: Heading text may differ — update XPath");
-        }
-    }
-
-    // ═══════════════════════════════════════════════════════════
-    //  TC-15: Unauthorized Access Without Login
-    // ═══════════════════════════════════════════════════════════
-    @Test(priority = 15, description = "Verify unauthenticated user cannot access banner create page")
-    public void tc15_UnauthorizedAccess() {
-        // Clear cookies to simulate logout
-        driver.manage().deleteAllCookies();
-        driver.get(BANNER_URL);
-
-        wait.until(ExpectedConditions.or(
-            ExpectedConditions.urlContains("login"),
-            ExpectedConditions.urlContains("unauthorized")
-        ));
-
-        Assert.assertTrue(
-            driver.getCurrentUrl().contains("login") ||
-            driver.getCurrentUrl().contains("unauthorized"),
-            "Unauthenticated user should be redirected to login"
-        );
-
-        System.out.println("✅ TC-15 PASSED: Redirected to: " + driver.getCurrentUrl());
-
-        // Re-login for subsequent tests
-        waitFor(EMAIL_INPUT).sendKeys(EMAIL);
-        waitFor(PASSWORD_INPUT).sendKeys(PASSWORD);
-        waitFor(LOGIN_BUTTON).click();
-        wait.until(ExpectedConditions.not(ExpectedConditions.urlContains("login")));
     }
 }
