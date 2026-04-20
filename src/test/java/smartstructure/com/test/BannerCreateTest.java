@@ -24,7 +24,7 @@ public class BannerCreateTest {
 
     // ─── Credentials ──────────────────────
     private static final String EMAIL = "admin@yopmail.com";
-    private static final String PASSWORD = "1234567";
+    private static final String PASSWORD = "Awfis@2026";
 
     // ─── Locators ─────────────────────────
     private static final String EMAIL_INPUT = "//input[@name='email' or @type='email']";

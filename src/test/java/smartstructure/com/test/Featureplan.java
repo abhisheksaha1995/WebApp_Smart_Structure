@@ -28,7 +28,7 @@ public class Featureplan {
         driver.get(BASE_URL + "/login");
 
         driver.findElement(By.name("email")).sendKeys("admin@yopmail.com");
-        driver.findElement(By.name("password")).sendKeys("1234567");
+        driver.findElement(By.name("password")).sendKeys("Awfis@2026");
         driver.findElement(By.xpath("//button[@type='submit']")).click();
     }
 

@@ -3,14 +3,14 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="smartstructure.com.test.VendorCreateTest">
+      <class name="smartstructure.com.test.CreateVendorTest">
         <methods>
           <include name="setup"/>
           <include name="teardown"/>
-          <include name="navigateToVendors"/>
-          <include name="tc05_CreateVendor"/>
+          <include name="navigateToListPage"/>
+          <include name="tc03_AddVendorWithValidation"/>
         </methods>
-      </class> <!-- smartstructure.com.test.VendorCreateTest -->
+      </class> <!-- smartstructure.com.test.CreateVendorTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->
